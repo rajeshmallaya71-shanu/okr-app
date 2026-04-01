@@ -25,9 +25,12 @@ export default function OnboardingPage() {
     if (orgError) { setError(orgError.message); setLoading(false); return }
 
     const { error: profileError } = await supabase.from('profiles').upsert({
-      id: user.id, organization_id: org.id,
-      full_name: fullName || user.email, email: user.email, role: 'org_admin'
-    })
+  id: user.id,
+  organization_id: org.id,
+  full_name: fullName || user.email,
+  email: user.email,
+  role: 'org_admin'
+}, { onConflict: 'id' })
     if (profileError) { setError(profileError.message); setLoading(false); return }
     router.push('/dashboard')
   }
